@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-background: #0b1326;
+  --color-surface-lowest: #060e20;
+  --color-surface: #171f33;
+  --color-surface-high: #222a3d;
+  --color-surface-highest: #2d3449;
+  --color-surface-bright: #31394d;
+  
+  --color-primary: #c0c1ff;
+  --color-primary-container: #8083ff;
+  --color-on-primary: #1000a9;
+  
+  --color-secondary: #c0c1ff;
+  --color-on-secondary: #292a60;
+  
+  --color-tertiary: #ffb783;
+  --color-tertiary-container: #d97721;
+  --color-on-tertiary: #4f2500;
+  
+  --color-on-surface: #dae2fd;
+  --color-on-surface-variant: #c7c4d7;
+  --color-outline: #908fa0;
+  --color-outline-variant: #464554;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans antialiased;
+  }
+}
+
+@layer components {
+  .silk-shadow {
+    box-shadow: 2px 2px 15px rgba(0,0,0,0.4), -1px -1px 1px rgba(255,255,255,0.05);
+  }
+  
+  .recessed-well {
+    box-shadow: inset 2px 2px 8px rgba(0,0,0,0.5), inset -1px -1px 2px rgba(255,255,255,0.05);
+  }
+  
+  .tactile-extrusion {
+    box-shadow: 1px 1px 2px rgba(255,255,255,0.1) inset, 4px 4px 10px rgba(0,0,0,0.3);
+  }
+  
+  .tactile-recessed {
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5), inset -1px -1px 2px rgba(255,255,255,0.05);
+  }
+
+  .pixel-grid {
+    background-size: 20px 20px;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-highest);
+  border-radius: 10px;
+}
